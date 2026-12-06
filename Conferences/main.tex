@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,graphicx,booktabs,tabularx,microtype,setspace,xcolor,placeins}
+\usepackage[authoryear,round]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{hyperref}
+
+\definecolor{deckNavy}{HTML}{1F3D5A}   % citations
+\definecolor{deckRed}{HTML}{8C2A2A}    % internal refs (Table 1, sections)
+\definecolor{deckBlue}{HTML}{14568C}   % URLs and DOIs
+
+\hypersetup{
+  colorlinks = true,
+  citecolor  = deckBlue,
+  linkcolor  = deckRed,
+  urlcolor   = deckBlue,
+  breaklinks = true
+}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\doublespacing   
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+%\title{Exclusion and Participation in Federated Social Networks\\ Evidence from Mastodon Defederation}
+\title{Does Exclusion Curb Hate and Disinformation?\\ Evidence from the Fediverse\footnote{We thank seminar participants at Tilburg University for helpful feedback and comments.}}
+\author{%
+  \shortstack{Poonacha K. Medappa\footnote{Email: \href{mailto:p.k.medappa@tilburguniversity.edu}{\nolinkurl{p.k.medappa@tilburguniversity.edu}}} \\ Tilburg University}\hspace{60pt}%
+  \shortstack{Florian Pethig\footnote{Email: \href{mailto:f.pethig@tilburguniversity.edu}{\nolinkurl{f.pethig@tilburguniversity.edu}}} \\ Tilburg University}%
+}
+\date{}
+
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\singlespacing \normalsize \noindent Exclusion can protect online communities and their members, however, its consequences for excluded individuals remain unclear. We examine how exclusion from a wider social network affects individuals' activity and engagement. Our setting is the Fediverse, where communities can restrict their connections to other communities through defederation. Using difference-in-differences models, we compare 2,006 users across 17 instances defederated over concerns about hate and harassment or disinformation with matched users across peer instances that remained federated. We find that users post less after defederation but receive more replies and favorites after accounting for posting volume. The increase in engagement is driven by the hate and harassment group (+8\%), while engagement falls in the disinformation group (-8\%), holding posting volume fixed. Drawing on research on social identity and social capital, we argue that users in communities flagged for hate may rely more on ties within their community (bonding social capital), whereas users in the disinformation group may depend more on reaching outside audiences (bridging social capital). We conclude that defederation may limit the reach of hateful content while leaving users in more isolated echo chambers, where continued engagement could further entrench their views.
+\end{abstract}
+
+\noindent\textbf{Keywords:} content moderation; defederation; decentralized governance; online communities; participation.
+
+\newpage
+
+\section{Introduction}
+\textit{Is exclusion the best way to curb hate and disinformation in online communities?} 
+In 2025, 53.7\% of EU internet users aged 16--24 reported encountering hostile or degrading content online \citep{eurostat2026hostile}. As more of our social lives move online, there have been growing calls for better moderation policies to curb harmful content. Two key concerns are (i) \textit{hate speech}, involving attacks on people based on their group identity \citep{chan2016hatecrime, hangartner2021counterspeech, wei2025bias}, and (ii) \textit{disinformation}, involving the deliberate spread of false information to deceive or cause harm \citep{lee2024disinformation, ecker2022misinformation, moravec2020sense}. A common response to these concerns is to deplatform individuals or communities accused of spreading such content, as Twitter did when it banned Alex Jones \citep{jhaver2021deplatforming} and Reddit did when it shut down r/Incels \citep{ribeiro2021migrations}.
+
+While deplatforming can reduce hate speech on the platforms that enforce it \citep{chandrasekharan2017ban}, it remains less clear how exclusion changes the excluded user's activity and behavior. Excluded communities may regroup on other sites, sometimes with increased toxicity \citep{ribeiro2021migrations}, and aspects of group identity and cohesion can persist even after deplatforming \citep{ zhong2025cohesion}. Members of close-knit online communities sometimes use incivility to defend group norms and show solidarity \citep{meurer2025incivility}, and a sense of group identity can help explain why bystanders join in cyberbullying \citep{chan2023bystanders}. In the context of deplatforming, a further concern is that feeling socially marginalized is associated with an increased need for chaos among individuals strongly motivated to gain status. This desire to ``watch the world burn'' is, in turn, associated with a greater willingness to share hostile political rumors \citep{petersen2023chaos}. While defederation can limit access to outside audiences and may leave some communities in isolated echo chambers where members continue to interact with like-minded users. It therefore remains an open question how much excluded users continue to post and how much engagement their posts receive. We therefore ask: 
+\begin{quote}{How does exclusion of communities from a broader online network affect users' activity and engagement?} 
+\end{quote}
+
+The response to exclusion may also depend on why the community was targeted and on the social ties that sustain participation \citep{ren2012attachment,kim2018bridging, meurer2025incivility}. We focus on communities targeted for hate or disinformation, two common grounds for exclusion in social media platforms. Exclusion through deplatforming is often used to tackle both, yet participation in these communities may be driven by different motivations \citep{wei2025bias, moravec2020sense}. Furthermore, social capital and group identity play an important role in sustaining participation \citep{meurer2025incivility,chan2023bystanders}, and their influence after exclusion may differ across the two groups. For example, users in communities associated with hate and harassment may rely more on a shared identity and ties within their community (bonding social capital) \citep{ren2007identity,wallace2007capital}. These ties may sustain interaction after exclusion. In contrast, users in communities associated with disinformation may depend more on reaching and influencing outside audiences (bridging social capital), so losing access to those audiences may discourage participation \citep{wallace2007capital}. These possible differences in what drives participation lead to our second question: \begin{quote}{How do the effects of exclusion on user activity and engagement differ between communities associated with hate and those associated with disinformation?} \end{quote}
+
+Our setting is the Fediverse, a decentralized social network (DSN) that emerges as a popular alternative to centralized platforms controlled by a single firm \citep{kane2025guest}. The Fediverse uses the shared ActivityPub\footnote{See \url{https://www.w3.org/TR/activitypub/}.} protocol to connect independent servers (``instances''), known as \textit{federation}. When a user follows someone on a different instance of the Fediverse, that account's posts will begin to federate, i.e., they are visible on the public timeline of the following user's instance \citep{melder2025blocklist}. Within the Fediverse, established microblogging services include Mastodon\footnote{See \url{https://joinmastodon.org}.}, Pleroma\footnote{See \url{https://pleroma.social}.}, and Misskey\footnote{See \url{https://misskey-hub.net/en/}.}, with Mastodon, in particular, seeing a large migration of former Twitter users after Elon Musk bought the platform \citep{cava2023drivers}. 
+
+By default, a new instance federates with the entire Fediverse, which means that local administrators are responsible for managing not only content created by their local users, but also remote content federated from other instances. Furthermore, the lack of a central authority to enforce content policies leaves DSNs susceptible to fringe instances whose users spread harmful content, such as hate and disinformation. Thus, to mitigate the risk that remote content spills over to the focal instance, administrators can cut their ties with an offending server---a mechanism called \textit{defederation} \citep{melder2025blocklist}. In practice, defederation removes all cross-instance follower relationships and prevents any further exchange of content, affecting all users, regardless of their individual behavior \citep{colglazier2024sanctions}.\footnote{The consequences of defederation can be severe. For example, when mastodon.art defederated tech.lgbt, many artists permanently lost their followers who bought their art and supported them financially \citep{melder2025blocklist}.} Unlike deplatforming, which removes an account from the platform hosting it, defederation allows the excluded users to remain active on their home instance. This allows us to collect post-exclusion data and follow how individuals' activity changes after defederation.
+
+Using difference-in-differences models, we compare 2,006 users on 17 targeted instances with matched users on 134 peer instances. We find that total posting falls by 40.6\% after recorded defederation relative to controls. After accounting for posting volume, we find that engagement increases after defederation, with replies rising by 12.1\% and favorites by 12.0\%. More importantly, the increase in overall engagement appears to be driven by the hate and harassment group. At a given posting volume, reblogs and overall engagement increase by 9.4\% and 7.9\%, respectively, in this group and decline by 15.4\% and 8.1\%, respectively, in the disinformation group. This pattern suggests that ties within communities targeted for hate and harassment may help sustain engagement after exclusion.
+
+We make two contributions to the study of exclusion in online communities. First, we extend research on user behavior after content moderation \citep{zhang2026userbans,shan2026postremoval} by examining what users do and how others respond to their posts after their community loses connections to the wider network. Because users can still use their accounts on their home instance, we can follow their posting activity and the engagement they receive after exclusion. We find that users post less after recorded defederation, particularly within their home instance. After accounting for posting volume, they receive more replies and favourites.
+
+Second, we build on research on group identity in online hostility and the role of audience attention in the spread of disinformation \citep{meurer2025incivility,chan2023bystanders,lee2024disinformation,seol2024lying} by examining how communities targeted for hate or disinformation respond to the same moderation policy. At a given posting volume, reblogs and overall engagement increase in the hate and harassment group and decline in the combined disinformation group. Drawing on theories of group identity and social capital \citep{ren2012attachment,kim2018bridging,wallace2007capital}, we propose that a shared identity and ties among members (bonding social capital) may sustain engagement after exclusion in communities flagged for hate and harassment. Users in the disinformation group may depend more on reaching outside audiences (bridging social capital), so losing access to those audiences may reduce the incentive to post.
+
+\section{Related literature and conceptual framework}
+\label{sec:literature}
+
+\subsection{Online communities and content moderation}
+Communities develop as individuals join, interact, form relationships, and leave, shaping their capacity to sustain participation over time \citep{kraut2012communities,faraj2011exchange}. Content moderation actively shapes this process \citep{he2025algorithmic} through ``governance mechanisms that structure participation in a community to facilitate cooperation and prevent abuse'' \citep[45]{grimmelmann2015virtues}. Early interventions often rely on changing the information and feedback users receive: communicating community norms improves compliance and newcomer retention \citep{matias2019norms}, empathy-based counterspeech reduces hateful posting \citep{hangartner2021counterspeech}, and corrective warnings curb belief in misinformation \citep{moravec2020sense}.
+
+When informational interventions fail, platforms turn to exclusionary measures such as post removals, account suspensions, and community bans. Research on centralized platforms like Reddit and Twitter shows that deplatforming can reduce hate speech and toxicity on the host service \citep{chandrasekharan2017ban,jhaver2021deplatforming}, though excluded groups often migrate to alternative platforms where toxicity can escalate and spill back onto the original site \citep{ribeiro2021migrations,russo2023spillover}. Exclusion can also alter interaction patterns without dissolving group ties: after Twitter removed accounts affiliated with the Proud Boys, remaining followers retweeted one another less even as shared group identity remained broadly stable \citep{zhong2025cohesion}. Furthermore, examining posting volume alongside engagement reveals how users adapt to restrictions. On Reddit, users whose posts were removed committed fewer subsequent violations and received more upvotes on later posts \citep{shan2026postremoval}, whereas Zhihu users increased their answering activity after temporary bans were lifted, moderated by prior platform recognition \citep{zhang2026userbans}. Visibility changes similarly redirect engagement across channels rather than eliminating it uniformly \citep{zhang2026visibility}.
+
+However, a single moderation policy rarely works equally well across all forms of norm-violating behavior because the motivations sustaining harmful content differ. Hate speech and harassment target individuals based on group identity \citep{bilewicz2020hate}, whereas disinformation involves deliberately spreading false or misleading content to deceive or cause harm \citep{ecker2022misinformation}. Users may share such content to signal group membership, gain status, or provoke moral outrage \citep{ecker2022misinformation,brady2021outrage,mcloughlin2024outrage}, and individuals who feel marginalized are often more willing to spread hostile rumors \citep{petersen2023chaos}. Because these underlying drivers differ, users targeted for hate and harassment may respond differently to sanctions than those engaged in disinformation, coordinated inauthentic behavior, or spam---a distinction we evaluate directly in our empirical analysis.
+
+\subsection{Decentralized social networks and defederation}
+Unlike centralized platforms, decentralized social networks distribute moderation authority across independently operated servers. In the Fediverse, these servers---or \emph{instances}---host user accounts and exchange posts via shared protocols such as ActivityPub \citep{colglazier2024sanctions}. On Mastodon, administrators set local rules, moderate content from both local and remote users, and choose which peer instances to connect with. This structure exemplifies polycentric governance, in which multiple centers of authority independently make and enforce rules within a shared technical system \citep{mindel2018polycentric,tiwana2010platform}.
+
+Within this architecture, administrators enforce local boundaries through \emph{defederation}, which severs or restricts connections with another instance. Unlike a sitewide Reddit shutdown or Twitter ban that removes users from the platform entirely \citep{redditModeration}, a Mastodon server suspension cuts off cross-instance visibility and severs follow relationships between the two servers while allowing affected users to keep posting on their home instance and interacting with peers that still federate with them \citep{mastodonModeration}. For example, when Gab adopted Mastodon's codebase in 2019, major instances blocked it, yet Gab continued operating independently \citep{mastodon2019gab,arnold2021gab}. Because defederation operates at the server level, it also creates governance tensions between collective protection and individual fairness \citep{colglazier2024sanctions,melder2025blocklist}. The dispute between \texttt{mastodon.art} and \texttt{tech.lgbt} illustrates how unilateral instance-wide blocks can be contested as disproportionate when an entire community is sanctioned for the actions of specific moderators \citep{techlgbt2023retrospective}.
+
+To coordinate these decisions, administrators frequently rely on shared blocklists that recommend limiting or suspending specific instances \citep{zhang2026blocklists,melder2025blocklist}.\footnote{Shared blocklist adoption among surveyed administrators rose from roughly half in IFTAS's \href{https://about.iftas.org/wp-content/uploads/2024/12/Fediverse-Trust-Safety-Needs-Assessment-Report-2024.pdf}{2024 survey} to about 58\% in its \href{https://about.iftas.org/wp-content/uploads/2026/01/Social-Web-Trust-Safety-Needs-Assessment-Report-2025.pdf}{2025 survey}. Lists such as IFTAS's Do Not Interact (DNI) list record exclusion rationales—such as hate speech, harassment, and disinformation \citep{iftasDNI}—which we use alongside other blocklists to classify restriction types.} Because each administrator decides which blocklist recommendations to adopt, the effective reach of a sanction depends on network-wide adoption rather than a single top-down decree.
+
+Because defederated users retain access to their home accounts, the Fediverse allows researchers to observe how users adjust both their activity and their audience interactions following exclusion. Using Fediverse data, \citet{colglazier2024sanctions} show that users on blocked instances post less after defederation, with no detectable change in average message toxicity. We build on this work in three ways: first, by distinguishing between posting directed within versus outside the home instance; second, by measuring changes in audience engagement (replies, reblogs, and favorites) per post; and third, by testing whether behavioral responses differ between instances restricted for hate and harassment and those restricted for disinformation, coordinated inauthentic behavior, and spam.
+
+\subsection{Social identity and social capital}
+To explain why some users withdraw after defederation while others continue participating on their home instance, we draw on theories of social identity and social capital. Social identity theory holds that an individual's self-concept is partly derived from membership in valued social groups \citep{tajfel1979intergroup}. Extending this insight to online settings, \citet{ren2007identity,ren2012attachment} distinguish between \emph{identity-based attachment}---commitment to a community's shared purpose and norms---and \emph{bond-based attachment}, which stems from personal relationships with specific members. Both mechanisms sustain ongoing contribution, whether users post to affirm group membership or to maintain interpersonal ties.
+
+These two forms of attachment map onto the distinction between bonding and bridging social capital \citep{putnam2000bowling,wallace2007capital,kim2018bridging}. \emph{Bonding social capital} arises from dense, inward-looking ties that provide solidarity, recognition, and mutual reinforcement within a group, whereas \emph{bridging social capital} links individuals across distinct groups, providing access to broader audiences and external information flows. Because defederation severs connections to external instances while leaving local server access intact, it disproportionately disrupts bridging social capital. Prior work shows that losing access to a wider audience can reduce motivation even among users who are not directly blocked: when a geographic block cut off a subset of Chinese Wikipedia contributors, remaining users reduced their contributions as the external audience shrank \citep{zhang2011groupsize}.
+
+Together, these frameworks suggest that responses to defederation should vary with the type of social capital sustaining a community's activity. Participation in communities targeted for hate and harassment may be driven primarily by shared identity, in-group status, and recognition from like-minded peers \citep{bilewicz2020hate,petersen2023chaos}---forms of bonding capital that remain accessible on the home instance after defederation. Conversely, participation in communities associated with disinformation, coordinated inauthentic behavior, or spam relies more heavily on bridging capital to reach and influence outside audiences. Losing external federation should therefore impose a sharper participation penalty on the latter group, whereas retained local bonds may cushion withdrawal among the former.
+
+At the same time, server-level defederation is an imperfect proxy for individual social ties. Users within the same instance vary in their reliance on local versus remote audiences, and close interpersonal bonds can span across instances rather than remaining purely local. Comparing behavioral responses across recorded reasons for defederation allows us to test whether aggregate patterns align with these theoretical expectations, though directly identifying the underlying mechanisms would require observing individual tie formation, cross-instance relationship dissolution, and strength of group identification.
+
+\section{Setting, data, and empirical strategy}
+\subsection{Institutional setting and treatment}
+Mastodon instances communicate via ActivityPub, and local administrators can restrict remote domains by either limiting or suspending them \citep{mastodonModeration}. Limiting hides a remote domain's accounts and posts from local users who do not already follow them, whereas suspension severs existing follow relationships between the two instances---ties that are not restored if the suspension is later lifted. Instance-level restrictions thus break cross-instance ties while leaving the targeted server online.
+
+To identify restriction events, we draw on Oliphant's blocklist archive across six shared lists: the IFTAS Do Not Interact (DNI) and Abandoned and Unmanaged Domain (AUD) lists, the Garden Fence list, Seirdy's tier-0 list, and the domain blocks published by \texttt{mastodon.social} and \texttt{mastodon.online}. An instance's event month is the month of its first appearance on any of these lists, allowing us to compare user activity before and after listing. Because blocklists are advisory and each administrator decides whether and when to enforce them, a listing can precede or follow blocks by individual instances. Our estimates therefore capture the reduced-form effect of blocklist inclusion (see Figure~\ref{fig:defederation} for an illustration of possible instance responses).
+
+\begin{figure}[htbp]
+\centering
+\definecolor{fedblue}{RGB}{31,64,87}
+\definecolor{fedred}{RGB}{140,45,45}
+\begin{tikzpicture}[
+    font=\footnotesize,
+    peer/.style={circle, draw=fedblue, fill=fedblue!8, thick, minimum size=1.6cm, align=center, inner sep=1pt},
+    listed/.style={circle, draw=fedred, fill=fedred!7, thick, minimum size=3.1cm},
+    user/.style={circle, fill=fedred, inner sep=0pt, minimum size=5pt},
+    link/.style={fedblue, thick},
+    state/.style={font=\footnotesize\itshape, sloped, above=2pt},
+  ]
+  % Peer instances and the blocklisted instance
+  \node[peer] (A) at (0, 2.05)  {Instance\\A};
+  \node[peer] (B) at (0, 0)    {Instance\\B};
+  \node[peer] (C) at (0, -2.05) {Instance\\C};
+  \node[listed] (T) at (6, 0) {};
+  \node[align=center] at ([yshift=6.5mm]T.center) {Blocklisted\\instance};
+  % Users on the blocklisted instance keep interacting locally
+  \node[user] (u1) at ([xshift=-5.5mm, yshift=-3mm]T.center) {};
+  \node[user] (u2) at ([yshift=-1mm]T.center) {};
+  \node[user] (u3) at ([xshift=5.5mm,  yshift=-3mm]T.center) {};
+  \node[user] (u4) at ([yshift=-8.5mm]T.center) {};
+  \draw[fedred!70] (u1) -- (u2) -- (u3) -- (u4) -- (u1) (u2) -- (u4);
+  \node[font=\footnotesize\itshape, text=fedred, below=1.5mm] at (T.south) {users keep posting locally};
+  % Shared blocklist adopted by A and B
+  \node[draw=gray!70, fill=gray!8, rounded corners=2pt, align=center,
+        minimum width=2.2cm, minimum height=1.25cm] (L) at (-3.6, 1.025) {Shared\\blocklist};
+  \draw[-{Stealth[length=2.2mm]}, gray!60!black, thick] (L) -- (A);
+  \draw[-{Stealth[length=2.2mm]}, gray!60!black, thick] (L) -- (B);
+  \node[font=\footnotesize\itshape, text=gray!40!black] at (-1.6, 1.025) {adopt};
+  % A suspends: link severed
+  \path (A) -- (T) coordinate[pos=0.43] (a1) coordinate[pos=0.5] (am) coordinate[pos=0.57] (a2);
+  \draw[fedred, thick] (A) -- (a1);
+  \draw[fedred, thick] (a2) -- (T);
+  \draw[fedred, line width=1.3pt] (am) ++(-1.4mm,-1.4mm) -- ++(2.8mm,2.8mm);
+  \draw[fedred, line width=1.3pt] (am) ++(-1.4mm,1.4mm) -- ++(2.8mm,-2.8mm);
+  \path (A) -- node[state, text=fedred, yshift=1mm] {suspended} (T);
+  % B limits: posts hidden unless followed
+  \draw[link, dash pattern=on 4pt off 3pt] (B) -- node[state] {limited} (T);
+  % C keeps federating
+  \draw[link] (C) -- node[state] {federated} (T);
+\end{tikzpicture}
+\caption{Defederation after an instance is placed on a shared blocklist. By default, instances federate: their users can follow one another and see one another's posts. Peers that adopt the blocklist can suspend the listed instance, which removes existing follow relationships between users on the two instances (Instance A), or limit it, which hides its posts from the peer's users unless they follow its accounts (Instance B). Peers that do not use the list keep federating (Instance C). Users on the blocklisted instance can keep posting there and interacting with instances that still federate with it.}
+\label{fig:defederation}
+\end{figure}
+
+\input{instance_classification}
+
+\subsection{Sample and outcomes}
+The treated sample contains 2,006 users on 17 instances. Table~\ref{tab:instances} shows the composition of the two groups. Controls come from federation peers of targeted instances, screened for blocklisting, public accessibility, and comparability. We consolidate duplicate control histories by home server and account ID before matching. One-to-one nearest-neighbour matching without replacement on eight pre-event averages yields 2,006 distinct controls on 134 instances. These averages cover total, within-instance and outside-instance posting, replies, reblogs, favourites, total engagement and the share of months active. We retain observations through June 2026, the final calendar month of treated observations, yielding 78,274 user-months.
+
+We measure total posts, posts classified as within the home instance, and posts classified as outside it at the user-month level. Engagement comprises replies, reblogs (boosts), favourites, and their sum, all received by the user's posts. We use $\log(1+y)$ for each outcome. The public posting histories describe activity on the observed accounts, with other accounts, other platforms, deleted posts, and private activity outside the observation frame.
+
+\subsection{Reported specification and interpretation}
+To examine how defederation changes activity and engagement, we estimate
+\begin{equation}
+\log(1+y_{it})=\alpha_i+\lambda_t+\beta D_{it}+\varepsilon_{it},
+\label{eq:main}
+\end{equation}
+where $\alpha_i$ denotes user fixed effects, $\lambda_t$ calendar-month fixed effects, and $D_{it}=\mathrm{Treated}_i\times\mathbf{1}\{t\geq T_i\}$. For treated users, $T_i$ is the event month of their home instance. The archive supplies a reference month for each control's matching window, which can differ from the event month of its eventual treated partner. The models use actual calendar months. Engagement specifications additionally control for $\log(1+\text{posts}_{it})$. We cluster standard errors by user.
+
+To examine how responses differ by moderation reason, let $H_i=1$ for pairs whose treated instance is in the hate/harassment group. Both accounts in a pair receive the same group indicator. We estimate
+\begin{equation}
+\log(1+y_{it})=\alpha_i+\lambda_{H_i,t}+\beta D_{it}
+             +\delta (D_{it}\times H_i)+\varepsilon_{it}.
+\label{eq:interaction}
+\end{equation}
+Group-by-calendar-month fixed effects $\lambda_{H_i,t}$ allow the two groups and their matched controls to face different month-specific shocks. Engagement models also interact the posting control with $H_i$, allowing the posting slope to differ across groups. The disinformation/CIB/spam estimate is $\beta$, the hate/harassment estimate is $\beta+\delta$, and $\delta$ tests their difference directly.
+
+These coefficients summarise changes relative to controls. A causal interpretation requires credible counterfactual trends, absence of relevant anticipation and concurrent differential shocks, and an account of interference across connected instances. In the matched sample, the share of months active has an absolute standardised difference of $0.344$ in the matching windows. Control users drawn from federation peers may also experience spillovers from the same exclusion events.
+
+Event studies use month $-1$ as the reference and display months $-12$ through $+12$. With staggered timing, two-way fixed-effect estimates can mix heterogeneous cohort and exposure-duration effects. Cohort-specific estimands and estimators that account for such heterogeneity provide relevant alternatives \citep{callaway2021did,sun2021event}. The reported standard errors cluster by user. Common shocks across users in a treated instance can make this uncertainty too narrow.
+
+\input{results}
+\FloatBarrier
+
+\section{Discussion}
+
+We extend research on how users respond to content moderation by examining where they post and what feedback their posts receive after their community loses connections to other servers \citep{colglazier2024sanctions,zhang2026userbans,shan2026postremoval}. Most of the estimated decline in posting occurs within the home instance, where users can still participate. Losing people who read and respond to their posts on other servers may make it less worthwhile to contribute even to conversations at home. At a given posting volume, users receive more replies. The estimates for total posting, within-instance posting, and replies received remain distinguishable from zero when we cluster standard errors by instance. The estimates for favorites and total engagement received are positive and less precise. Counting posts and examining the responses those posts receive therefore give us different information about participation after exclusion.
+
+We also examine whether users respond differently to the same moderation tool depending on why their instance was targeted. At a given posting volume, the estimated change in reblogs received is positive in the hate and harassment group and negative in the disinformation/CIB/spam group. The difference is $0.257$ log points ($p=.036$) with instance-clustered standard errors. The estimated differences in posting and total engagement are less precise. Group identity and social capital offer one explanation for the reblog pattern. Ties among members may help sustain recognition in communities organized around a shared identity, while users who rely on outside audiences may lose important routes for circulating their posts \citep{ren2012attachment,kim2018bridging,wallace2007capital}. Changes in who continues to post or what they post could also account for the pattern. Identifying who reblogs whose posts, and whether those ties are within or across instances, would help distinguish these explanations.
+
+For moderators, what to track depends on what the restriction is meant to achieve. An administrator seeking to protect their own community can track how much harmful content reaches users on that instance. To assess whether the restriction reduces the wider circulation of hate or disinformation, administrators would also need to know how much harmful content is posted, seen, and shared on the targeted instance and among peers that continue to federate with it. These measures would help establish whether the decline in posting translates into lower exposure to harmful content.
+
+Shared blocklists raise a related question about how decisions are reviewed. Following the dispute between \texttt{mastodon.art} and \texttt{tech.lgbt}, \citet[p.~2]{melder2025blocklist} describe the ``messy diplomacy'' of trying to get \texttt{tech.lgbt} removed from copies of a blocklist used by other servers. A restriction can spread through a shared list, and reviewing the original decision can still leave multiple administrators to contact. Recording why an instance was listed, what restriction is recommended, and how changes are communicated to adopters would make those decisions easier to review \citep{zhang2026blocklists}.
+
+These estimates describe changes relative to matched controls. Our event dates come from recorded listings, and peers can implement restrictions at different times and levels. Treated users and matched controls show different posting trends before the recorded event, and control instances may be affected by the same restrictions. With four treated hate and harassment instances, the subgroup comparison may be sensitive to particular communities. Observing when individual peers implement restrictions and following the ties affected by those decisions would help establish how much of the observed change follows from defederation.
+
+\section{Conclusion}
+
+We examine what happens to users' activity and engagement when their community loses connections to parts of a wider network. After recorded defederation, targeted users post less relative to matched controls, particularly within their home instance. At comparable posting volumes, their posts receive more replies, and the change in reblogs received differs across recorded moderation reasons. To determine whether exclusion curbs hate and disinformation, we need to follow where harmful posts continue to circulate and who encounters them across the network.
+
+\singlespacing
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
+

@@ -1,0 +1,106 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.71in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx,booktabs,caption,microtype}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\bfseries Impact of Defederation on Hate and Disinformation in Online Communities\par}
+\vspace{3pt}
+\iffalse
+ Poonacha K. Medappa \quad Florian Pethig \footnote{Equal contribution, names arranged alphabetically.}\\
+{\small  Tilburg University, Netherlands}
+\fi
+\end{center}
+\vspace{-7pt}
+\noindent\textit{Is exclusion the best way to curb hate and disinformation in online communities?} While exclusion can protect communities and their members, its effectiveness beyond the enforcing platform remains unclear. Community moderation has often focused on blocking harmful content and isolating or excluding individuals who produce it, as illustrated by Twitter's bans of prominent influencers such as Alex Jones \citep{jhaver2021deplatforming}. However, whether these measures change the behavior of excluded individuals and reduce hate and disinformation more broadly remains an open question. In the search for alternative moderation strategies, research suggests that engaging individuals rather than isolating them may offer a promising alternative, as interventions that challenge prejudice can produce lasting reductions in hostility \citep{bruneau2020hostility}. At the same time, isolation may push individuals toward like-minded groups where their views become more entrenched, potentially reinforcing the very attitudes moderation seeks to curb \citep{ribeiro2021migrations}.
+
+We examine how exclusion from a wider social network affects individuals' activity and engagement. Our setting is Mastodon, a decentralized social network where independently moderated communities, or ``instances,'' connect users not only within but also across instances (i.e the instances are by default federated with each other). This universe of federated communities is called the``Fediverse''. Community moderators can block or restrict the connection between two instances through \textit{defederation}, excluding not only the other instance but all of its users, regardless of their individual behavior, while allowing them to remain active on their home instance. %\citep{colglazier2024sanctions}. 
+While defederation can protect users of the instance enforcing it, it may have unintended consequences in the excluded instance. For example, when Gab, a far-right-leaning community, joined Mastodon in July 2019, there were strong calls for its defederation, which eventually led to its isolation from parts of the wider network. However, Gab remained a destination for users barred from other instances and saw substantial traffic growth despite calls for its isolation \citep{arnold2021gab}. %Defederation may also be considered unfair, as mastodon.art's announced defederation from tech.lgbt covered all its users, including those uninvolved in the dispute, threatening the close connections between the users of the two communities \citep{techlgbt2023retrospective}. 
+Specifically, it remains an open question whether defederation effectively starves the excluded instances of engagement or inadvertently strengthens their internal cohesion by forcing them into isolated echo chambers. Thus, our first research question is: \textit{How does the defederation of Fediverse instances affect the activity and engagement of users within a targeted community?}
+
+Furthermore, the response to such isolation may depend on the nature of the targeted instance. We focus on two distinct moderation concerns: hate speech and harassment, involving attacks on people based on their group identity, and disinformation, involving deliberately deceptive information intended to mislead audiences \citep{wei2025bias,moravec2020sense}. Although these concerns can overlap, communities associated with hate and disinformation may differ in their intentions and the social ties they need. Drawing on research on shared identity and interpersonal attachment, hate communities may rely more on internal bonds to sustain participation \citep{ren2012attachment}. Communities spreading disinformation may instead depend more on reaching and influencing external audiences---a distinction consistent with bonding and bridging social capital \citep{wallace2007capital}. Exclusion may therefore intensify interaction within some communities while discouraging participation in others. We therefore ask: \textit{How do the effects of defederation on user activity and engagement differ between communities associated with hate and harassment and those associated with disinformation?}
+
+\section*{Methods and results}
+We analyze public user activity on Mastodon around recorded defederation dates. Our sample contains 2,006 treated users across 17 defederated instances \footnote{Moderators often rely on blocklists maintained by third parties such as the Independent Federated Trust and Safety (IFTAS) to reduce the burden of moderation and preemptively block problematic instances. IFTAS's 2024 survey reported that about 50.5\% of instances used or had used shared blocklists, with this number increasing every year. %\citep{iftas2024assessment}. 
+The IFTAS Do Not Interact (DNI) list documents reasons for inclusion using explicit labels, including hate speech, harassment, and disinformation, allowing us to identify the stated reasons for recommending exclusion. See \textit{\url{https://about.iftas.org/library/iftas-dni-list/}}}. These comprise 1,444 users in four hate and harassment instances and 562 users in 13 disinformation instances. Controls are drawn from federation peers of treated instances, screened for blocklisting, accessibility, and comparability. We re-match treated users one-to-one without replacement to 2,006 control users across 130 instances. We estimate difference-in-differences models with user and month fixed effects and user-clustered standard errors:
+\vspace{-4pt}
+\[
+\log(1+y_{it})=\beta\bigl(\mathrm{Treated}_i\times\mathrm{Post}_{it}\bigr)+\alpha_i+\lambda_t+\varepsilon_{it}.
+\]
+\vspace{-10pt}
+
+Treatment begins in the recorded defederation month; matched controls share their treated user's event timing. Activity outcomes distinguish total, within-instance, and outside-instance posting. Engagement outcomes measure replies, reblogs, and favourites, and additionally control for log total posts. Event studies span months $-12$ to $+12$, with month $-1$ as the reference. 
+
+\renewcommand{\arraystretch}{0.8} 
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{singlespace}
+\caption{Effect of defederation on activity and engagement (matched sample)}
+\label{tab:main}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Activity} & \multicolumn{3}{c}{Engagement}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& Total & Within & Outside & Replies & Reblogs & Favorites \\
+\midrule
+$\text{Treated}_i \times \text{Post}_t$
+   & $-0.564^{***}$ & $-0.545^{***}$ & $-0.065^{**}$
+   & $0.145^{***}$ & $0.005$ & $0.133^{***}\\
+   & (0.073) & (0.070) & (0.028) & (0.024) & (0.030) & (0.028) \\
+\midrule
+Controls for log posts & No & No & No & Yes & Yes & Yes\\
+User  \& Month FE      & Yes & Yes & Yes & Yes & Yes & Yes \\
+$N$          & 86{,}347 & 86{,}347 & 86{,}347 & 86{,}347 & 86{,}347 & 86{,}347\\
+$R^2$        & 0.604 & 0.605 & 0.603 & 0.855 & 0.822 & 0.884 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}
+  \footnotesize
+  \singlespacing
+  \textit{Notes:} Outcomes are $\log(1+y)$; standard errors clustered by user in parentheses. Engagement outcomes control for log total posts and therefore capture engagement per unit of activity. $^{*}p<.10$, $^{**}p<.05$, $^{***}p<.01$.
+\end{minipage}
+\end{singlespace}
+\end{table}
+
+
+
+%\section*{Results and Discussion}
+
+In the matched sample (Table~\ref{tab:main}), defederation significantly reduces total monthly posting by 43\% and within-instance posting by 42\%, while posting outside the home instance falls by only 6\% (the unmatched estimates are smaller but qualitatively similar). The decline appears in the month of defederation and deepens over the following year, with post-treatment coefficients negative and significant (Figure~\ref{fig:event}). Pre-treatment coefficients fluctuate around zero with no discernible trend (apart from a short-lived spike at month -3). Next, we analyze changes in engagement per post. Holding posting volume constant, defederated users receive 16\% more replies, and 14\% more favorites, while reblogs are unchanged.
+
+
+\begin{center}
+\includegraphics[width=0.90\linewidth]{figures/event_study.pdf}
+\captionof{figure}{Event-study estimates for total and within-instance posting}
+\label{fig:event}
+{\footnotesize Estimates and 95\% confidence intervals; reference month $-1$. Dashed line marks treatment.}
+\end{center}
+\vspace{-7pt}
+
+Finally, we split our sample by defederation reason (hate vs. disinformation). Figure~\ref{fig:heterogeneity} shows that the two instance types respond very differently. Activity falls roughly twice as far in disinformation instances as in hate communities. In addition, interacting treatment with the hate indicator gives significant differences for total posts and within-instance posts. Engagement diverges in sign rather than degree. Users in hate instances gain replies and reblogs, whereas users in disinformation instances lose reblogs and total engagement.
+\begin{center}
+\includegraphics[width=0.85\linewidth]{figures/heterogeneity.pdf}
+\captionof{figure}{Heterogeneity by stated defederation reason}
+\label{fig:heterogeneity}
+{\footnotesize Subgroup coefficients and 95\% confidence intervals. Engagement models control for log total posts.}
+\end{center}
+\vspace{-9pt}
+
+Our results suggest that defederation reduces overall participation within the instances targeted. However, this effect also appears to be strongly heterogeneous. Communities tagged for disinformation lose both activity and engagement, consistent with a structural shock that severs the bridging social capital required for their operations. Hate communities, by contrast, are often anchored in bonding social capital. They experience less severe reductions in posting volume and appear to leverage their intact internal ties to become more cohesive (engagement increases).
+
+\renewcommand{\bibsection}{\section*{References}}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{1pt}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

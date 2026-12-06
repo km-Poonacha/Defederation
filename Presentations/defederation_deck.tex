@@ -1,0 +1,712 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{svg}
+\usepackage{booktabs}
+\usepackage{pifont}
+\usepackage{array,tabularx,booktabs}
+\usepackage{multirow}
+\usepackage{calc}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, calc}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{accent}{RGB}{31,64,87}
+\definecolor{warm}{RGB}{140,45,45}
+\definecolor{midgrey}{RGB}{90,90,90}
+\setbeamercolor{frametitle}{fg=accent}
+\setbeamercolor{title}{fg=accent}
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamercolor{itemize subitem}{fg=warm}
+\setbeamercolor{block title}{bg=accent!90,fg=white}
+\setbeamercolor{block body}{bg=accent!8,fg=black}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamerfont{title}{series=\bfseries}
+\newcommand{\hl}[1]{\textbf{\color{accent}#1}}
+\newcommand{\src}[1]{{\scriptsize\color{midgrey}#1}}
+
+% section divider
+\newcommand{\divider}[1]{%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[accent] (current page.south west) rectangle (current page.north east);
+      \node[white,font=\Large\bfseries,text width=0.85\paperwidth,align=left]
+        at (current page.center) {#1};
+    \end{tikzpicture}
+  \end{frame}}
+
+\title{Impact of Defederation on Fringe Online Communities}
+\author{Florian Pethig \and Poonacha K.\ Medappa}
+\institute{Tilburg School of Economics and Management, Tilburg University}
+\date{Research Day}
+
+\begin{document}
+
+% 1 — Title
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \titlepage
+  \vfill
+  \centering\small\color{midgrey} How does defederation of Mastodon instances
+  affect user activity and engagement patterns?
+\end{frame}}
+
+
+
+
+% 2 — divider
+\divider{Moderation in Distributed Social Media  \&\\[2pt] the Fediverse}
+
+% 3 — What is defederation
+\begin{frame}{ Distributed Social Media: Fediverse }
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+    \begin{itemize}
+    \item  Network of independently governed servers (``instances''; e.g mastodon.social) where members can post content and interact with other members
+    
+    \item Federation allows members of one instance to follow members and reblog content from other instances
+    
+    \item Federation is a birthright
+      
+    \item Different communities (e.g. Mastodon, Lemmy, Peertube) are also federated with each other through the \textbf{ActivityPub} protocol.
+
+    
+ \end{itemize}     
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=1\linewidth,scale=1]{Federation.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 4 — What is defederation
+
+\begin{frame}{Moderation in the Fediverse: Defederation}
+
+\begin{columns}[T,onlytextwidth]
+
+  \begin{column}{0.6\textwidth}
+
+    \textbf{Decentralization creates a moderation challenge.}
+
+    \begin{itemize}
+
+    \item Anyone can operate an instance, enabling diverse communities but also creating risks of hate, harassment, disinformation, spam, and illegal content.
+    
+    \item \textbf{Defederation is the key moderation tool}: An instance administrator blocks or restricts communication with another instance.
+    
+    \item Organizations such as \textbf{IFTAS} and \textbf{Garden Fence} maintain lists of blocked instances (blocklists) helping administrators identify potentially harmful instances.
+    
+    \item \textbf{Defederation is therefore often a community-level governance shock.}
+ \end{itemize}
+  \end{column}
+
+  \begin{column}{0.45\textwidth}
+    \centering
+
+    \includegraphics[
+      width=\linewidth,
+      height=0.70\textheight,
+      keepaspectratio
+    ]{defed.png}
+
+    \vspace{1mm}
+
+    \small
+    Peer administrators sever selected connections with a blocked instance.
+
+  \end{column}
+
+\end{columns}
+\end{frame}
+
+% 5 — Is it too harsh
+\begin{frame}{Defederation --- The Best Solution?}
+
+\begin{columns}[T,onlytextwidth]
+
+  \begin{column}{0.55\textwidth}
+    \begin{itemize}\itemsep5pt
+      \item Unlike individual bans, defederation establishes a
+            \textbf{collective boundary} around an entire community
+            \src{(Melder, Lerner \& DeVito 2025)}
+
+      \item Shared blocklists can protect marginalized users, but may also
+            sever valuable relationships and support networks
+            \src{(Melder et al.\ 2025)}
+
+      \item The blocked instance continues to exist, allowing users to exercise
+            \textbf{exit and voice}  \src{(Riederle 2026)}
+    \end{itemize}
+\textit{While, deplatforming can reduce harmful activity  and protect users
+            \src{(Chandrasekharan et al.\ 2017; Jhaver et al.\ 2021)}, displaced users may migrate to fringe spaces that become
+            more toxic and cohesive
+            \src{(Horta Ribeiro et al.\ 2021)}}
+
+
+  \end{column}
+
+  \begin{column}{0.45\textwidth}
+    \centering
+
+    \begin{minipage}{1\linewidth}
+ \centering
+     \includegraphics[
+        width=\linewidth,
+        height=0.35\textheight,
+        keepaspectratio
+      ]{tech.lgbt.png}
+      
+      \vspace{5mm} 
+      
+     
+      \includegraphics[
+        width=\linewidth,
+        height=0.35\textheight,
+        keepaspectratio
+      ]{gab.png}
+    \end{minipage}
+
+  \end{column}
+
+\end{columns}
+\end{frame}
+
+
+% 6 — RQ
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[accent!8] (current page.south west) rectangle (current page.north east);
+  \end{tikzpicture}
+  \vfill
+  \centering
+  {\small\color{warm}\textbf{RESEARCH QUESTION}}\\[10pt]
+  {\Large\color{accent}\textbf{How does defederation of Mastodon instances\\[4pt]
+   affect user activity and engagement patterns?}}
+  \vfill
+\end{frame}
+
+% 7 — divider
+\divider{Data \& Research Design}
+
+% 8 — Treated instances
+\begin{frame}{Treated Instances \& Defederation Reasons}
+
+\textbf{16 defederated instances} (2,342 users), grouped using stated block
+reasons and IFTAS tags:
+
+\smallskip
+
+\begin{itemize}\itemsep3pt
+  \item \textbf{\color{accent}Hate / harassment:}
+  hate speech, racism, anti-LGBTQ targeting, hate-associated communities,
+  and targeted harassment.
+
+  \item \textbf{\color{warm}Disinformation / CIB / spam:}
+  disinformation, coordinated inauthentic behavior, impersonation, and spam.
+\end{itemize}
+
+\medskip
+
+\begin{columns}[T,onlytextwidth]
+
+  \begin{column}{0.45\textwidth}
+    \textbf{\color{accent}Hate / harassment}
+    \hfill
+    \src{5 instances; 1,978 users}
+
+    \vspace{4pt}
+
+    {\scriptsize
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabularx}{\linewidth}{
+      @{}
+      >{\raggedright\arraybackslash}X
+      >{\raggedleft\arraybackslash}p{0.13\linewidth}
+      >{\centering\arraybackslash}p{0.20\linewidth}
+      @{}
+    }
+      \toprule
+      \textbf{Instance} & \textbf{Users} & \textbf{Block} \\
+      \midrule
+      truthsocial.co.in & 919 & 2023-01 \\
+      brighteon.social  & 534 & 2023-01 \\
+      freeatlantis.com  & 429 & 2023-01 \\
+      merovingian.club  & 82  & 2023-01 \\
+      tsundere.love     & 14  & 2025-07 \\
+      \bottomrule
+    \end{tabularx}
+    }
+  \end{column}
+
+  \hfill
+
+  \begin{column}{0.45\textwidth}
+    \textbf{\color{warm}Disinformation / CIB / spam}
+    \hfill
+    \src{11 instances; 364 users}
+
+    \vspace{4pt}
+
+    {\scriptsize
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabularx}{\linewidth}{
+      @{}
+      >{\raggedright\arraybackslash}X
+      >{\raggedleft\arraybackslash}p{0.13\linewidth}
+      >{\centering\arraybackslash}p{0.20\linewidth}
+      @{}
+    }
+      \toprule
+      \textbf{Instance} & \textbf{Users} & \textbf{Block} \\
+      \midrule
+      todon.ploud.fr       & 88 & 2026-02 \\
+      social.5th.ro        & 62 & 2026-02 \\
+      electroverse.tech    & 48 & 2026-02 \\
+      technodon.org        & 33 & 2026-02 \\
+      9kb.me               & 29 & 2026-02 \\
+      social.roadfm.fr     & 29 & 2026-02 \\
+      mast.qixto.com       & 28 & 2026-02 \\
+      Other four instances & 47 & 2023/26 \\
+      \bottomrule
+    \end{tabularx}
+    }
+  \end{column}
+
+\end{columns}
+\end{frame}
+
+% 9 — Control construction funnel
+\begin{frame}{Constructing the Control Group}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}[node distance=3.2mm,
+        stage/.style={draw=accent,rounded corners=2pt,text=white,
+                      minimum height=0.72cm,align=center,font=\small},
+        arr/.style={-{Stealth[length=2mm]},accent,line width=0.6pt}]
+        \node[stage,fill=accent!92,text width=5.4cm](a){\textbf{56{,}253} peer domains};
+        \node[stage,fill=accent!74,text width=4.6cm,below=of a](b){\textbf{38{,}782} after exclusions};
+        \node[stage,fill=accent!58,text width=3.9cm,below=of b](c){\textbf{3{,}157} size/activity OK};
+        \node[stage,fill=accent!42,text width=3.2cm,below=of c](d){\textbf{2{,}244} accessible};
+        \node[stage,fill=accent!24,text=black,text width=2.7cm,below=of d](e){\textbf{143} controls; 4,504 Users};
+        \draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--(d);\draw[arr](d)--(e);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Principle.} Controls are the \emph{federation peers} of treated
+      instances --- servers connected to a community \emph{before} it was
+      defederated --- so the groups share audience, exposure, and pre-trends.
+      \medskip
+      \textbf{Matched per treated instance on}
+      \begin{itemize}\itemsep2pt
+        \item User count / size \textemdash{} primary
+        \item Activity \& engagement; primary language
+        \item Federation co-occurrence
+      \end{itemize}
+      \src{Exclusions: blocklists, treated, non-Mastodon, one-off peers.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 10 — Empirical strategy
+\begin{frame}{Empirical Strategy}
+  \textbf{Stacked difference-in-differences} on a user $\times$ month panel,
+  treated vs.\ matched control peers, around each defederation month.
+  \[
+    \log y_{it} = \beta\,(\text{Treated}_i \times \text{Post}_t)
+                  + \alpha_i + \lambda_t + \varepsilon_{it}
+  \]
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \begin{itemize}\itemsep2pt
+        \item $\alpha_i$ user FE, $\lambda_t$ year-month FE; SE clustered by user
+        \item \textbf{Matched 1:1} NN: 2,342 treated vs.\ 2,342 control users
+              (133 control instances)
+        \item Engagement outcomes condition on $\log$ total posts
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Outcomes ($\log$, monthly)}\\[2pt]
+      \scriptsize
+      total posts; within- vs.\ outside-instance posts; replies; reblogs;
+      favourites; total engagement.\\[4pt]
+      \textbf{Event study:} event-time indicators, reference month $-1$,
+      window $[-12,+12]$.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 11 — divider
+\divider{Results}
+
+% 12 — Activity results
+\begin{frame}{Defederation Sharply Reduces Activity}
+
+\centering
+
+\begin{minipage}{0.94\textwidth}
+\centering
+
+{\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.02}
+
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Total posts}
+ & \multicolumn{2}{c}{Within posts}
+ & \multicolumn{2}{c}{Outside posts} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & Unmatched & Matched
+ & Unmatched & Matched
+ & Unmatched & Matched \\
+\midrule
+Defederation
+ & $-0.197^{***}$ & $\mathbf{-0.291^{***}}$
+ & $-0.202^{***}$ & $\mathbf{-0.289^{***}}$
+ & $-0.023$ & $\mathbf{-0.037}$ \\
+ & (0.050) & (0.053)
+ & (0.046) & (0.049)
+ & (0.028) & (0.029) \\
+\midrule
+User FE  & Yes & Yes & Yes & Yes & Yes & Yes \\
+Month FE & Yes & Yes & Yes & Yes & Yes & Yes \\
+$N$      & 151,764 & 102,640 & 151,764 & 102,640 & 151,764 & 102,640 \\
+Users    & 6,846 & 4,684 & 6,846 & 4,684 & 6,846 & 4,684 \\
+$R^2$    & 0.652 & 0.596 & 0.634 & 0.596 & 0.666 & 0.615 \\
+\bottomrule
+\end{tabular}
+}
+
+\vspace{2pt}
+
+\begin{minipage}{0.91\linewidth}
+\fontsize{6.5}{7.5}\selectfont
+\raggedright
+\textit{Notes:} Outcomes are $\log(1+\text{outcome})$; standard errors are clustered by user. $^{*}p<.10$, $^{**}p<.05$, $^{***}p<.01$. \\[1pt]
+\end{minipage}
+
+\end{minipage}
+
+\vspace{10pt}
+
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.32\textwidth}
+    \centering
+    \textbf{Total activity}\quad
+    \hl{$-25.3\%$}\;\src{$p<.001$}
+  \end{column}
+
+  \begin{column}{0.32\textwidth}
+    \centering
+    \textbf{Within-instance}\quad
+    \hl{$-25.1\%$}\;\src{$p<.001$}
+  \end{column}
+
+  \begin{column}{0.32\textwidth}
+    \centering
+    \textbf{Outside-instance}\quad
+    $-3.7\%$\;\src{n.s.}
+  \end{column}
+\end{columns}
+
+\vspace{3pt}
+
+\begin{block}
+\small
+After de-federation activity declines primarily within the home instance, with no significant
+offsetting change in outside-instance posting.
+\end{block}
+
+\end{frame}
+
+% 13 — Event study
+% 13 — Event study
+\begin{frame}{Event Study: Activity Falls After Defederation}
+
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    \centering
+    \includegraphics[
+      width=\linewidth,
+      height=0.66\textheight,
+      keepaspectratio
+    ]{ES_TP.pdf}
+
+    \vspace{-2pt}
+    \textbf{\small Total posts}
+  \end{column}
+
+  \hfill
+
+  \begin{column}{0.49\textwidth}
+    \centering
+    \includegraphics[
+      width=\linewidth,
+      height=0.66\textheight,
+      keepaspectratio
+    ]{ES_WP.pdf}
+
+    \vspace{-2pt}
+    \textbf{\small Within-instance posts}
+  \end{column}
+\end{columns}
+
+\vspace{2pt}
+
+\centering
+\src{Matched sample; user FE and month FE; user-clustered standard errors;
+95\% confidence intervals; reference month $-1$.}
+
+\end{frame}
+
+
+% 14 — Engagement results
+\begin{frame}{Engagement Rises Conditional on Posting}
+
+\centering
+
+\begin{minipage}{1\textwidth}
+  \centering
+  \includegraphics[
+    width=\linewidth,
+    height=0.46\textheight,
+    keepaspectratio
+  ]{coef_matched.pdf}
+\end{minipage}
+
+\vspace{3pt}
+
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.24\textwidth}
+    \centering
+    \textbf{Replies}\\[-1pt]
+    \hl{$+9.9\%$}\;\src{$p<.001$}
+  \end{column}
+
+  \begin{column}{0.24\textwidth}
+    \centering
+    \textbf{Reblogs}\\[-1pt]
+    \hl{$+9.4\%$}\;\src{$p<.001$}
+  \end{column}
+
+  \begin{column}{0.24\textwidth}
+    \centering
+    \textbf{Favourites}\\[-1pt]
+    \hl{$+9.9\%$}\;\src{$p<.001$}
+  \end{column}
+
+  \begin{column}{0.24\textwidth}
+    \centering
+    \textbf{Total engagement}\\[-1pt]
+    \hl{$+11.3\%$}\;\src{$p<.001$}
+  \end{column}
+\end{columns}
+
+\vspace{3pt}
+
+\begin{block}
+\small
+\centering
+Conditional on posting activity, users receive more replies, reblogs, and
+favourites after defederation. 
+
+\textit{Activity contracts, but the remaining posts generate more engagement.}
+\end{block}
+
+\centering
+\src{Matched DiD; engagement models control for $\log$ total posts.}
+
+\end{frame}
+
+
+
+
+% 15 — Heterogeneity
+\begin{frame}{Hate vs. Disinformation}
+
+  \begin{columns}[c,onlytextwidth]
+
+    \begin{column}{0.56\textwidth}
+      \centering
+      \includegraphics[
+        width=\linewidth,
+        height=0.67\textheight,
+        keepaspectratio
+      ]{coef_subgroup.pdf}
+            \src{Subgroup-specific matched controls; 5 vs.\ 11 treated instances.}
+
+    \end{column}
+    
+
+    \begin{column}{0.41\textwidth}
+
+      \textbf{\color{accent}Hate / harassment}\\
+      Activity $\downarrow$ ($-24\%$), but replies $+12\%$ and reblogs
+      $+12\%$.
+
+      \vspace{7pt}
+
+      \textbf{\color{warm}Disinfo / CIB / spam}\\
+      Activity $\downarrow$ ($-27\%$), while engagement remains
+      statistically unchanged.
+
+      \medskip
+
+
+
+      \vspace{-2pt}
+
+
+    \end{column}
+
+  \end{columns}
+        \begin{block}
+        \small
+        The aggregate increase in engagement is primarily driven by
+        hate/harassment communities, where lower activity is accompanied by
+        more intensive interaction around the remaining posts.
+      \end{block}
+
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{frame}{Hate vs. Disinformation (Including Bots)}
+
+\begin{columns}[T,onlytextwidth]
+
+  % Figure
+  \begin{column}{0.48\textwidth}
+    \centering
+    \includegraphics[
+      width=\linewidth,
+      height=0.59\textheight,
+      keepaspectratio
+    ]{coef_subgroup_bots.pdf}
+
+    \vspace{2pt}
+
+    \src{Subgroup-specific matched controls; 5 vs.\ 11 treated instances.}
+  \end{column}
+
+  \hfill
+
+  % Table
+  \begin{column}{0.50\textwidth}
+    \centering
+
+    {\scriptsize
+    \textbf{Interaction Estimates}\\[3pt]
+
+    \setlength{\tabcolsep}{2.5pt}
+    \renewcommand{\arraystretch}{1.03}
+
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{lcccc}
+      \toprule
+      & Total & Within & Replies & Reblogs \\
+      \midrule
+
+      Defederation
+      & $-0.085^{*}$
+      & $-0.093^{**}$
+      & $-0.070^{***}$
+      & $0.034$ \\
+
+      & (0.047)
+      & (0.042)
+      & (0.025)
+      & (0.022) \\[2pt]
+
+      \shortstack[l]{Defederation $\times$\\Hate/harassment}
+      & $-0.228^{*}$
+      & $-0.202^{*}$
+      & $0.188^{***}$
+      & $0.093^{**}$ \\
+
+      & (0.123)
+      & (0.111)
+      & (0.045)
+      & (0.042) \\
+
+      \midrule
+      Control: total posts & No & No & Yes & Yes \\
+      User FE              & Yes & Yes & Yes & Yes \\
+      Month FE             & Yes & Yes & Yes & Yes \\
+      $N$                  & 106,909 & 106,909 & 106,909 & 106,909 \\
+      Users                & 5,025 & 5,025 & 5,025 & 5,025 \\
+      $R^2$                & 0.655 & 0.655 & 0.857 & 0.825 \\
+      \bottomrule
+    \end{tabular}%
+    }
+    }
+
+    \vspace{3pt}
+
+    \begin{minipage}{0.98\linewidth}
+      \fontsize{5.8}{6.8}\selectfont
+      \raggedright
+      \textit{Notes:} Outcomes are $\log(1+\text{outcome})$.
+      Standard errors clustered by user.Disinfo/CIB/Spam is the reference group. Engagement models
+      control for log total posts.$^{*}p<.10$, $^{**}p<.05$, $^{***}p<.01$. \\[1pt]
+    \end{minipage}
+
+  \end{column}
+
+\end{columns}
+
+\end{frame}
+% 16 — Discussion
+\begin{frame}{Discussion}
+  \begin{itemize}\itemsep5pt
+    \item Defederation \textbf{reduces participation} --- contrary to fears that it merely displaces activity, total \& within-instance posting fall
+          $\sim$25\%, with no offsetting rise in outside posting.
+    \item The effect is \textbf{heterogeneous by reason}: hate/harassment
+          communities turn inward and engage more intensively; disinfo/CIB/spam
+          communities simply contract --- consistent with disrupting
+          low-engagement coordinated/spam activity.
+    \item Decentralized, peer-enacted moderation can be \textbf{effective at the
+          community level}, not only at the individual level. Especially when the community is associated with disinformation.
+  \end{itemize}
+\end{frame}
+
+% 17 — Limitations
+\begin{frame}{Limitations}
+  \begin{itemize}\itemsep5pt
+    \item Public-timeline data only; deleted posts and private accounts are unobserved (more so further back).
+    \item Defederation timing/intensity varies across instances; treatment is partial and relational.
+    \item Disinfo/CIB subgroup is small (364 users) --- subgroup estimates are less precise.
+  \end{itemize}
+\end{frame}
+
+% 18 — Conclusion + refs
+\begin{frame}{Conclusion}
+  \begin{block}{}
+    Defederation of Mastodon instances \textbf{reduces user activity by
+    $\sim$25\%}, concentrated within the home instance. Engagement per unit of
+    activity \emph{rises} --- driven by hate/harassment communities that turn
+    inward, whereas disinfo/CIB/spam communities simply withdraw.
+  \end{block}
+  \vfill
+  \src{Key references: Gillespie (2018); Chandrasekharan et al.\ (2017);
+   Jhaver et al.\ (2021); Horta Ribeiro et al.\ (2021); Melder, Lerner \& DeVito
+   (2025); Riederle (2026); IFTAS; fedi.tips.}
+\end{frame}
+
+% 19 — Thank you
+\divider{Thank you\\[4pt] {\normalsize Florian Pethig \& Poonacha K.\ Medappa --- Tilburg University}}
+
+\end{document}

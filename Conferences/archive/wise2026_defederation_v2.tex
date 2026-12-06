@@ -1,0 +1,187 @@
+% =============================================================================
+%  SUBMISSION RULES (WISE 2026 CFP):
+%    * Extended abstract, MAX 6 PAGES — inclusive of ALL text, figures, tables,
+%      and references.
+%    * Double-spaced, 12 pt, Times New Roman, 1-inch margins. PDF.
+%    * No formal proceedings / no official template — these formatting rules only.
+%    * Deadline: 23 Aug 2026, 11:59 PM Pacific.  Submit via PaperFox.
+% =============================================================================
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}          % 1-inch margins (CFP)
+\usepackage{newtxtext,newtxmath}
+\usepackage{setspace}                      % double spacing (CFP)
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[round]{natbib}
+\usepackage{hyperref}
+
+\definecolor{deckNavy}{HTML}{1F3D5A}   % citations
+\definecolor{deckRed}{HTML}{8C2A2A}    % internal refs (Table 1, sections)
+\definecolor{deckBlue}{HTML}{14568C}   % URLs and DOIs
+
+\hypersetup{
+  colorlinks = true,
+  citecolor  = deckBlue,
+  linkcolor  = deckRed,
+  urlcolor   = deckBlue,
+  breaklinks = true
+}
+
+\setlength{\parindent}{1.5em}
+\doublespacing                             % applies double spacing throughout
+
+% ----- Title -----------------------------------------------------------------
+\title{\vspace{-2.5em}\bfseries
+  \normalsize The Impact of Defederation on Fringe Instances in the Fediverse: Evidence from Blocklists}
+
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\vspace{-6em}
+
+Decentralized social networks (DSNs) are emerging as a popular alternative to centralized platforms controlled by a single firm \citep{kane2025guest}. Most prominently among these networks is the Fediverse, which uses the shared ActivityPub\footnote{See \url{https://www.w3.org/TR/activitypub/}.} protocol to connect independent servers (``instances''), known as \textit{federation}. When a user follows someone on a different instance of the Fediverse, that account's posts will begin to federate, i.e., they are visible on the public timeline of the following user's instance \citep{melder2025blocklist}. Within the Fediverse, established microblogging services include Mastodon\footnote{See \url{https://joinmastodon.org}.}, Pleroma\footnote{See \url{https://pleroma.social}}, or Misskey\footnote{See \url{https://misskey-hub.net/en/}.}, with Mastodon, in particular, seeing a large migration of former Twitter users after Elon Musk bought the platform \citep{cava2023drivers}. 
+
+By default, a new instance federates with the entire Fediverse, which means that local administrators are responsible for managing not only content created by their local users, but also remote content federated from other instances. Furthermore, the lack of a central authority to enforce content policies leaves DSNs susceptible to fringe instances whose users spread harmful content, such as hate and disinformation. Thus, to mitigate the risk that remote content spills over to the focal instance, administrators can permanently cut their ties with an offending server---a mechanism called \textit{defederation} \citep{melder2025blocklist}. In practice, defederation removes all cross-instance follower relationships and prevents any further exchange of content.\footnote{The consequences of defederation can be severe. For example, in 2023, when mastodon.art defederated tech.lgbt, many artists permanently lost their followers who bought their art and supported them financially \citep{melder2025blocklist}.}
+
+Administrators typically coordinate these actions through widely adopted community blocklists such as IFTAS DNI\footnote{See \url{https://about.iftas.org/library/iftas-dni-list/}.} and Garden Fence\footnote{See \url{https://gardenfence.github.io/}.}, which means that the decision to defederate a particular instance may cascade across many instances within a short time window. Importantly, how fringe instances respond to this form of network-level isolation is not well understood. Specifically, it remains an open question whether defederation effectively starves fringe instances of engagement, or if it inadvertently strengthens their internal cohesion by forcing them into isolated echo chambers. Thus, our first research question (RQ) is: \textit{how does the defederation of Fediverse instances affect the activity and engagement of users within a targeted community?}
+
+Furthermore, the response to such isolation may depend on the nature of the targeted instance. For example, groups organized around hate often rely on identity-affirmation, which requires bonding social capital, a concept associated with strong ties that bind dense networks together more closely \citep{wallace2007bridging}. Prior research demonstrates that raising the salience of out-groups and highlighting group boundaries intensifies members' commitment to their in-group \citep{ren2007applying, ren2012building}. When a hate community faces defederation, this may reinforce their shared identity and prompts users to leverage their bonding ties to increase internal engagement. Conversely, communities engaged in disinformation, spam, or coordinated inauthentic behavior (CIB) typically aim to reach broad audiences. To achieve this, they require bridging social capital, which is associated with weaker ties that link different social groups across broad networks \citep{wallace2007bridging}. Severing their network connections systematically destroys this bridging capital, which may therefore lead to a withdrawal of activity. Thus, our second RQ is: \textit{does the effect of defederation differ between instances tagged for spreading hate versus disinformation?}
+
+To address these questions, we obtained treatment dates from an archived blocklist repository, which records the date each instance first appeared with a ``suspend'' severity on one of six widely referenced blocklists (four curated consensus lists: Seirdy Tier-0, Garden Fence, IFTAS DNI, and IFTAS AUD; and two single-instance lists from large Mastodon servers: \textit{mastodon.social} and \textit{mastodon.online}).\footnote{We obtained all historical changes to these lists by restoring past commits from the \textit{Oliphant} repository. See \url{https://github.com/sgrigson/oliphant}.} From these records, we identified all instances defederated for tags related to either (i) hate speech, racism, anti-LGBTQ targeting, and targeted harassment, or (ii) disinformation, CIB, impersonation, and spam. Furthermore, we excluded all instances flagged for explicit content. We then manually verified the remaining instances to ensure they were still online. For the active instances, we confirmed that their timelines were publicly accessible and that their terms of service permitted automated data collection. Finally, following ethics approval, we collected the complete public posting histories of 16 defederated instances (Table~\ref{tab:instances}).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{singlespace}
+\caption{Treated instances and first appearance on the six reference blocklists}
+\label{tab:instances}
+\begin{tabular}{llrllc}
+\toprule
+Instance & Group & Users & First suspension & Source list & Lists\\
+\midrule
+brands.town & Disinfo & 182 & 2023-01-13 & mastodon.online & 2 \\
+freeatlantis.com & Hate & 429 & 2023-01-23 & Seirdy Tier-0 & 5 \\
+liberdon.com & Disinfo & 9 & 2023-01-23 & Seirdy Tier-0 & 2 \\
+merovingian.club & Hate & 82 & 2023-01-23 & Seirdy Tier-0 & 5 \\
+truthsocial.co.in & Hate & 919 & 2023-01-23 & Seirdy Tier-0 & 3 \\
+orfodon.org & Disinfo & 16 & 2025-05-31 & mastodon.online & 2 \\
+tsundere.love & Hate & 14 & 2025-07-02 & Seirdy Tier-0 & 5 \\
+9kb.me & Disinfo & 29 & 2026-02-08 & IFTAS AUD & 1 \\
+electroverse.tech & Disinfo & 48 & 2026-02-08 & IFTAS AUD & 1 \\
+mast.qixto.com & Disinfo & 28 & 2026-02-08 & IFTAS AUD & 1 \\
+silverbay.space & Disinfo & 8 & 2026-02-08 & IFTAS AUD & 1 \\
+technodon.org & Disinfo & 33 & 2026-02-08 & IFTAS AUD & 1 \\
+todon.ploud.fr & Disinfo & 88 & 2026-02-08 & IFTAS AUD & 1 \\
+social.roadfm.fr & Disinfo & 29 & 2026-02-17 & IFTAS AUD & 1 \\
+social.5th.ro & Disinfo & 62 & 2026-02-23 & IFTAS AUD & 1 \\
+tty0.social & Disinfo & 18 & 2026-02-23 & IFTAS AUD & 1 \\
+\midrule
+\multicolumn{2}{l}{\emph{Total}} & 1{,}994 & & & \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}
+  \footnotesize
+  \singlespacing
+  \textit{Notes:} Dates are reconstructed from the per-commit history of the \textit{Oliphant} repository. \emph{First suspension} is the earliest date an instance appears at severity \texttt{suspend} on any of the six; \emph{Source list} is the list on which it first appears; \emph{Lists} counts how many of the six ever list it at \texttt{suspend}.
+\end{minipage}
+\end{singlespace}
+\end{table}
+
+To construct our control group, we draw from the federation neighborhood of the treated instances, i.e., servers recorded as peers in each treated instance's own federation list at the time of collection. This draws control users from the same region of the network as treated users, with comparable audiences and exposure. From these peer instances, we exclude any that were themselves blocklisted, retaining those of comparable size and activity with publicly accessible timelines. These candidates are then matched to each treated instance based on user count, activity, engagement, primary language, and federation co-occurrence, yielding 143 control instances containing 4{,}504 users. Finally, we perform nearest-neighbor matching at the user level, resulting in a final cohort of 1{,}994 treated and 1{,}994 control users distributed across 129 control instances.\footnote{Matching is 1:1 nearest neighbor without replacement on eight pre-treatment characteristics, each averaged over event months $-12$ to $-1$ and standardized over the pooled distribution: log total posts, log within- and outside-instance posts, log replies, reblogs, favorites, total engagement, and an indicator for monthly activity. Users are paired on Euclidean distance across the eight, closest pair first.}
+
+\noindent \textbf{Empirical Strategy and Results.} We estimate a difference-in-differences model on the user-month panel of treated users and their matched controls, with treatment switching on in the month an instance is first added to any of the six blocklists. Because these lists are widely subscribed to, we treat an instance's addition as a proxy for sudden and widespread defederation:
+
+\vspace{-24pt}
+\begin{equation*}
+  \log y_{it} = \beta\,(\text{Treated}_i \times \text{Post}_t)
+  + \alpha_i + \lambda_t + \varepsilon_{it},
+\end{equation*}
+
+\vspace{-12pt}
+
+where $\alpha_i$ are user fixed effects, $\lambda_t$ year-month fixed effects, and standard errors are clustered by user. Every control is drawn from instances that were never defederated. Dependent variables are monthly activity and engagement transformed as log(1+$y$). Activity is measured by \textit{total posts}, \textit{within-instance posts} (directed to users on the same server), and \textit{outside-instance posts} (directed to users on remote servers). Engagement captures interactions received by the user's posts: \textit{replies}, \textit{reblogs}, \textit{favorites}, and \textit{total engagement} (their sum). Engagement models also control for log total posts, thereby capturing engagement per unit of activity. The event study replaces the post indicator with event-time indicators over $[-12,+12]$ months, with month $-1$ as reference.
+
+Table~\ref{tab:main} reports the activity results. In the matched sample, defederation reduces total monthly posting by 43\% and within-instance posting by 42\%, while posting to accounts outside the home instance falls by only 6\%. The unmatched estimates are smaller but qualitatively identical. The event study shows a downward shift beginning in the month of defederation that deepens over the following year, with every post-treatment coefficient significant and negative (Figure~\ref{fig:event_study}). Pre-treatment coefficients are not uniformly flat but there is no discernible pattern and the majority of them do not differ significantly from zero. Next, we analyze changes in engagement per post. Conditional on posting activity, defederated users receive 16\% more replies and 14\% more favorites, for an increase of 7\% in total engagement.\footnote{The tabulated engagement results are omitted for brevity.}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{singlespace}
+\caption{Effect of defederation on posting activity}
+\label{tab:main}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{Total posts} & \multicolumn{2}{c}{Within posts}
+& \multicolumn{2}{c}{Outside posts}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+& Unmatched & Matched & Unmatched & Matched & Unmatched & Matched\\
+\midrule
+$\text{Treated}_i \times \text{Post}_t$ & $-0.412^{***}$ & $-0.564^{***}$ & $-0.403^{***}$ & $-0.545^{***}$
+             & $-0.051^{*}$ & $-0.065^{**}$\\
+             & (0.067) & (0.073) & (0.064) & (0.070) & (0.027) & (0.028)\\
+\midrule
+User FE      & Yes & Yes & Yes & Yes & Yes & Yes\\
+Month FE     & Yes & Yes & Yes & Yes & Yes & Yes\\
+$N$          & 143{,}160 & 86{,}347 & 143{,}160 & 86{,}347 & 143{,}160 & 86{,}347\\
+Users        & 6{,}498 & 3{,}988 & 6{,}498 & 3{,}988 & 6{,}498 & 3{,}988\\
+$R^2$        & 0.651 & 0.604 & 0.634 & 0.605 & 0.659 & 0.603\\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}
+  \footnotesize
+  \singlespacing
+  \textit{Notes:} Outcomes are log-transformed; standard errors clustered by user in parentheses. The matched sample is 1:1 nearest-neighbor matching without replacement on pre-treatment averages. $^{*}p<.10$, $^{**}p<.05$, $^{***}p<.01$.
+\end{minipage}
+\end{singlespace}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{event_study_combined_main}
+  \caption{Event study estimates of defederation on posting activity}
+  \label{fig:event_study}
+  \begin{minipage}{\textwidth}
+    \footnotesize
+    \singlespacing
+    \textit{Notes:} Coefficients from the event study on the
+    matched sample. Panel~(a) is log
+    total posts, panel~(b) log within-instance posts. Month $t=-1$ is the omitted
+    reference, marked by the dashed line. Shaded areas are 95\% confidence
+    intervals from standard errors clustered by user.
+  \end{minipage}
+\end{figure}
+
+Finally, we split our sample by defederation reason (hate vs. disinformation). Figure~\ref{fig:heterogeneity} shows that the two instance types respond very differently. Activity falls roughly twice as far in disinformation instances as in hate communities. In addition, interacting treatment with the hate indicator gives significant differences for total posts and within-instance posts. Engagement diverges in sign rather than degree. Users in hate instances gain replies (11\%) and reblogs (15\%), whereas users in disinformation instances lose reblogs (-15\%) and total engagement (-11\%).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{heterogeneity_by_reason_main}
+  \caption{Effect of defederation by stated defederation reason}
+  \label{fig:heterogeneity}
+  \begin{minipage}{\textwidth}
+    \footnotesize
+    \singlespacing
+    \textit{Notes:} Coefficients on
+    $\mathit{treated}\times\mathit{post}$ from separate regressions by subgroup. Engagement outcomes additionally
+    control for log total posts. 95\% CIs from
+    standard errors clustered by user.
+  \end{minipage}
+\end{figure}
+
+\noindent \textbf{Discussion.} Our results suggest that defederation reduces overall participation rather than merely displacing it across the network. Total posting volume falls by more than 40\% and external posting also declines, providing initial evidence against concerns that defederation relocates harmful behavior from the same user accounts. Crucially, this effect also appears to be strongly heterogeneous. Communities tagged for disinformation lose both activity and engagement, consistent with a structural shock that severs the bridging social capital required for their operations. Hate communities, by contrast, are often anchored in bonding social capital. They experience less severe reductions in posting volume and appear to leverage their intact internal ties to become more cohesive. Consequently, these findings indicate that defederation can serve as a viable community-level moderation tool, though its efficacy likely varies by threat type. It appears to suppress disinformation and CIB, whereas for hate communities, it may trade external reach for internal cohesion.
+
+% =============================================================================
+\renewcommand{\bibsection}{\section*{\normalsize References}}
+\setlength{\bibsep}{0pt}
+\bibliographystyle{informs2014}
+\small
+\singlespacing
+\bibliography{refs}
+
+\end{document}
